@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NAD Page</title>
+    <style>
+        body { font-family: Arial; display:flex; justify-content:center; align-items:center; height:100vh; background:#f0f0f0; }
+        .nad-box { background:white; padding:30px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1); width:350px; }
+        h2 { text-align:center; }
+        input, button { width:100%; padding:10px; margin-top:10px; }
+        button { background:#0078D7; color:white; border:none; cursor:pointer; }
+    </style>
+</head>
+<body>
+<div class="nad-box">
+    <h2>NAD Verification</h2>
+    <input type="text" placeholder="CNIC Number">
+    <input type="text" placeholder="Registration Number">
+    <button>Verify</button>
+</div>
+</body>
+</html>
+<script>
+    const button = document.querySelector("button");
+    button.addEventListener("click", function() {
+        const cnic = document.querySelector('input[placeholder="CNIC Number"]').value;
+        const reg = document.querySelector('input[placeholder="Registration Number"]').value;
+
+        if(cnic && reg) {
+            alert(`CNIC: ${cnic}\nRegistration: ${reg}\nStatus: Verified!`);
+        } else {
+            alert("Please enter both CNIC and Registration Number.");
+        }
+    });
+</script>
